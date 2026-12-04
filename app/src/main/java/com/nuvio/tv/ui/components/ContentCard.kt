@@ -64,8 +64,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -103,6 +101,7 @@ fun ContentCard(
     focusedPosterBackdropExpandDelaySeconds: Int = 3,
     focusedPosterBackdropTrailerEnabled: Boolean = false,
     focusedPosterBackdropTrailerMuted: Boolean = true,
+    descriptionAutoScrollEnabled: Boolean = false,
     trailerPreviewUrl: String? = null,
     trailerPreviewAudioUrl: String? = null,
     onRequestTrailerPreview: (MetaPreview) -> Unit = {},
@@ -312,7 +311,7 @@ fun ContentCard(
         val backgroundPainter = rememberPosterPlaceholderPainter(cardShape, bgCardColor)
         val loadingPainter = rememberPosterPlaceholderPainter(cardShape, bgCardColor, breathing = true)
 
-        Card(
+        LightweightCard(
             onClick = {
                 if (longPressTriggered) {
                     longPressTriggered = false
@@ -386,18 +385,13 @@ fun ContentCard(
                 .then(
                     if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
                 ),
-            shape = CardDefaults.shape(shape = cardShape),
-            colors = CardDefaults.colors(
-                containerColor = Color.Transparent,
-                focusedContainerColor = Color.Transparent
+            shape = cardShape,
+            containerColor = Color.Transparent,
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
+                shape = cardShape
             ),
-            border = CardDefaults.border(
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                    shape = cardShape
-                )
-            ),
-            scale = CardDefaults.scale(focusedScale = posterCardStyle.focusedScale)
+            focusedScale = posterCardStyle.focusedScale
         ) {
             Box(
                 modifier = Modifier
@@ -701,12 +695,12 @@ fun ContentCard(
                     }
                     item.description?.takeIf { it.isNotBlank() }?.let { description ->
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                        Text(
+                        AutoScrollingText(
                             text = description,
                             style = MaterialTheme.typography.bodySmall.directedFor(description),
                             color = NuvioTheme.colors.TextPrimary,
                             maxLines = 2,
-                            overflow = TextOverflow.Ellipsis
+                            autoScrollEnabled = descriptionAutoScrollEnabled
                         )
                     }
                     } // Column (expanded)

@@ -554,6 +554,7 @@ class StreamScreenViewModel @Inject constructor(
                                 contentLanguage = cached.contentLanguage ?: contentLanguage,
                                 audioDelayMs = cached.audioDelayMs,
                                 audioDelayLanguage = cached.audioDelayLanguage,
+                                clearKeys = cached.clearKeys,
                                 addonName = cached.addonName,
                                 addonLogo = cached.addonLogo,
                                 streamDescription = cached.streamDescription,
@@ -1925,6 +1926,7 @@ class StreamScreenViewModel @Inject constructor(
             contentLanguage = contentLanguage,
             audioDelayMs = stream.behaviorHints?.audioDelayMs,
             audioDelayLanguage = stream.behaviorHints?.audioDelayLanguage,
+            clearKeys = stream.behaviorHints?.clearKeys,
             streamType = stream.declaredType
         )
         StreamSidecarSubtitles.set(playbackUrlFor(playbackInfo), stream.subtitles)
@@ -1947,6 +1949,7 @@ class StreamScreenViewModel @Inject constructor(
                     year = year,
                     audioDelayMs = playbackInfo.audioDelayMs,
                     audioDelayLanguage = playbackInfo.audioDelayLanguage,
+                    clearKeys = playbackInfo.clearKeys,
                     addonName = playbackInfo.addonName,
                     addonLogo = playbackInfo.addonLogo,
                     streamDescription = playbackInfo.streamDescription
@@ -2411,7 +2414,10 @@ class StreamScreenViewModel @Inject constructor(
                     )
                 }
                 // Download subtitle files to local cache and convert to content:// URIs
-                subtitleFileCache.cacheSubtitles(inputs)
+                subtitleFileCache.cacheSubtitles(
+                    inputs,
+                    episode?.let { com.nuvio.tv.core.player.SubtitleEpisode(season = season, episode = it) },
+                )
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
@@ -2536,11 +2542,16 @@ data class StreamPlaybackInfo(
     val contentLanguage: String? = null,
     val audioDelayMs: Int? = null,
     val audioDelayLanguage: String? = null,
+    /** ClearKey DRM pairs: only the internal player can be handed them. */
+    val clearKeys: String? = null,
     val isServerStream: Boolean = false,
     /** The link was taken from the reuse-last-link cache, not picked fresh from add-ons. */
     val fromLinkCache: Boolean = false,
     val streamType: String? = null
-)
+) {
+    /** A media server link or ClearKey keys cannot be handed to an external player. */
+    val forcesInternalPlayer: Boolean get() = isServerStream || clearKeys != null
+}
 
 /** A debrid result that could not be played: what to show, and whether the results are stale. */
 private data class DebridResolveFailure(val message: String, val refreshStreams: Boolean)

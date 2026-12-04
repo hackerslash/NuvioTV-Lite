@@ -147,6 +147,17 @@
     <string name="cw_new_episode">حلقة جديدة</string>
     <string name="cw_new_episode_short">جديد</string>
     <string name="cw_new_season">موسم جديد</string>
+    <string name="cw_premiere">العرض الأول</string>
+    <string name="cw_premiere_date">يُعرض لأول مرة %1$s</string>
+    <string name="cw_premiere_today">يُعرض لأول مرة اليوم</string>
+    <string name="cw_premiere_tomorrow">يُعرض لأول مرة غدًا</string>
+    <plurals name="cw_premiere_in_days">
+        <item quantity="one">يُعرض لأول مرة بعد يوم</item>
+        <item quantity="two">يُعرض لأول مرة بعد يومين</item>
+        <item quantity="few">يُعرض لأول مرة بعد %d أيام</item>
+        <item quantity="many">يُعرض لأول مرة بعد %d يومًا</item>
+        <item quantity="other">يُعرض لأول مرة بعد %d يوم</item>
+    </plurals>
     <string name="cw_resume">استئناف</string>
     <string name="cw_percent_watched">تمت مشاهدة %1$d%%</string>
     <string name="cw_hours_min_left">متبقي %1$d س %2$d د</string>
@@ -197,9 +208,12 @@
     <string name="episodes_specials">الحلقات الخاصة</string>
     <string name="episodes_episode">الحلقة</string>
     <string name="episodes_cd_watched">تمت المشاهدة</string>
+    <string name="episodes_cd_rewatched">أُعيدت مشاهدته</string>
     <string name="episodes_dialog_subtitle">إجراءات الحلقة</string>
     <string name="episodes_mark_watched">تعليم كمشاهَد</string>
     <string name="episodes_mark_unwatched">تعليم كغير مشاهَد</string>
+    <string name="episodes_mark_rewatched">تعليم كمُعاد مشاهدته</string>
+    <string name="episodes_mark_not_rewatched">تعليم كغير مُعاد مشاهدته</string>
     <string name="episodes_mark_season_watched">تعليم الموسم كمشاهَد</string>
     <string name="episodes_mark_season_unwatched">تعليم الموسم كغير مشاهَد</string>
     <string name="episodes_mark_previous_watched">تعليم الحلقات السابقة في هذا الموسم كمشاهَدة</string>
@@ -214,6 +228,10 @@
     <string name="detail_removed_from_library">تمت الإزالة من المكتبة</string>
     <string name="detail_episode_marked_watched">تم تعليم الحلقة كمشاهَدة</string>
     <string name="detail_episode_marked_unwatched">تم تعليم الحلقة كغير مشاهَدة</string>
+    <string name="detail_episode_marked_rewatched">تم تعليم الحلقة كمُعاد مشاهدتها</string>
+    <string name="detail_episode_marked_not_rewatched">تم تعليم الحلقة كغير مُعاد مشاهدتها</string>
+    <string name="detail_rewatch_too_soon">لم يسجّل Simkl إعادة المشاهدة هذه: شُوهِدت الحلقة قبل أقل من 48 ساعة.</string>
+    <string name="detail_rewatch_not_recorded">لم يسجّل Simkl إعادة المشاهدة هذه.</string>
     <string name="detail_lists_updated">تم تحديث القوائم</string>
     <string name="detail_movie_marked_watched">تم التعليم كمشاهَد</string>
     <string name="detail_movie_marked_unwatched">تم التعليم كغير مشاهَد</string>
@@ -525,7 +543,7 @@
     <string name="advanced_compose_highlighter">مؤشر إعادة البناء (Compose)</string>
     <string name="advanced_compose_highlighter_subtitle">إظهار حدود وامضة حول عناصر الواجهة التي يُعاد بناؤها، لتصحيح أخطاء الأداء.</string>
     <string name="advanced_clear_cw_cache">مسح ذاكرة التخزين المؤقت لقائمة متابعة المشاهدة</string>
-    <string name="advanced_clear_cw_cache_subtitle">إزالة الصور المصغّرة والعناوين وبيانات الإثراء المخزّنة مؤقتًا لقائمة متابعة المشاهدة</string>
+    <string name="advanced_clear_cw_cache_subtitle">إزالة الصور المصغّرة والعناوين وبيانات الإثراء المخزّنة مؤقتًا لقائمة متابعة المشاهدة، وإعادة التحقق من مواعيد العرض في التقويم</string>
     <string name="advanced_clear_cw_cache_done">تم مسح الذاكرة المؤقتة</string>
     <string name="advanced_remember_last_profile">تذكر آخر ملف شخصي</string>
     <string name="advanced_remember_last_profile_subtitle">تذكر آخر ملف شخصي تم اختياره عند بدء التشغيل</string>
@@ -546,6 +564,7 @@
     <string name="settings_mdblist_subtitle">مزوّدو التقييمات الخارجية</string>
     <string name="settings_animeskip_subtitle">أوقات تخطي مقدمة الأنمي والخاتمة</string>
     <string name="settings_debrid_subtitle">مصادر الحسابات السحابية التجريبية</string>
+    <string name="settings_usenet_subtitle">المزوّدون والمفهرسون والتشغيل والتشخيص</string>
 
     <string name="playback_title">إعدادات التشغيل</string>
     <string name="playback_subtitle">ضبط خيارات تشغيل الفيديو والترجمة</string>
@@ -755,6 +774,8 @@
     <string name="dv7_mode_off_desc">يمرّر DV7 دون تعديل. قد يحدث خلل على العتاد الذي لا يدعم Dolby Vision Profile 7.</string>
     <string name="audio_dv5_to_dv81_title">تحويل DV5 إلى DV8.1</string>
     <string name="audio_dv5_to_dv81_sub">يقدّم تدفقات Profile 5 على أنها Profile 8.1 لإخراج متوافق مع HDR10. يساعد الأجهزة التي لا تملك وحدة فك ترميز DV5 أصلية.</string>
+    <string name="audio_zero_dovi_l5_title">تجاهل بيانات Dolby Vision للشريط السينمائي (L5)</string>
+    <string name="audio_zero_dovi_l5_sub">يصفّر إزاحات منطقة العرض النشطة في Dolby Vision L5 أثناء التشغيل. يصلح الأشرطة الداكنة أو شبه الشفافة على حواف الأشرطة السوداء في الملفات ذات بيانات L5 المعطوبة.</string>
     <string name="audio_dv7_preserve_mapping_title">الحفاظ على تعيين DV (DV7 إلى DV8.1)</string>
     <string name="audio_dv7_preserve_mapping_sub">يحافظ على تعيين الدرجات اللونية الأصلي كما قصده المنشئ، على حساب معالجة أكبر قليلًا لكل إطار.</string>
     <string name="dv7_libdovi_mode_caption" translatable="false">Conversion mode (auto-selected, do not change unless instructed). Pick one to force it; None uses auto. Active only when DV7 Handling is Convert to DV8.1.</string>
@@ -800,6 +821,7 @@
     <string name="sub_use_forced_subtitles_desc">فضّل الترجمات الإجبارية عندما تطابق لغة الصوت لغة الترجمة؛ إذا لم تتوفر، لا تحدد شيئًا</string>
     <string name="sub_show_only_preferred_languages">إظهار اللغات المفضلة فقط</string>
     <string name="sub_show_only_preferred_languages_desc">إخفاء جميع لغات الترجمة الأخرى من قائمة الاختيار</string>
+    <string name="sub_show_only_preferred_languages_needs_language">اختر أولًا لغة الترجمة المفضلة أو الثانوية</string>
     <string name="sub_organization">تنظيم الترجمة</string>
     <string name="sub_size">الحجم</string>
     <string name="sub_vertical_offset">الإزاحة العمودية</string>
@@ -965,6 +987,7 @@
     <string name="layout_discover_location_in_sidebar_desc">يحصل استكشاف على عنصر مستقل في القائمة الجانبية.</string>
     <string name="layout_poster_labels">إظهار عناوين البطاقات</string>
     <string name="layout_poster_labels_sub">إظهار العناوين تحت البطاقات في الصفوف والشبكة وعرض الكل.</string>
+    <string name="layout_modern_poster_labels_sub">إظهار العنوان والسنة أسفل الملصقات في صفوف الرئيسية.</string>
     <string name="layout_addon_name">إظهار اسم الإضافة</string>
     <string name="layout_addon_name_sub">إظهار اسم المصدر تحت عناوين القوائم.</string>
     <string name="layout_catalog_type">إظهار نوع القوائم</string>
@@ -979,6 +1002,8 @@
     <string name="layout_section_continue_watching_desc">إعدادات قسم متابعة المشاهدة.</string>
     <string name="layout_use_episode_thumbnails_cw">استخدام صور الحلقات المصغرة في متابعة المشاهدة</string>
     <string name="layout_use_episode_thumbnails_cw_sub">استخدام صور الحلقات المصغرة كصورة افتراضية، وعند تعطيله تُستخدم صورة الخلفية.</string>
+    <string name="layout_use_episode_thumbnails_calendar">استخدام صور الحلقات المصغرة في التقويم</string>
+    <string name="layout_use_episode_thumbnails_calendar_sub">لا تعرض بطاقات الملصقات صور الحلقات المصغرة، لذا يقتصر هذا الإعداد على تقويم الحلقات. وعند تعطيله، تُستخدم صورة الخلفية.</string>
     <string name="layout_season_posters">ملصقات المواسم</string>
     <string name="layout_season_posters_sub">اعرض المواسم كملصقات بدل تبويبات نصية عند توفرها.</string>
     <string name="layout_blur_unwatched">تمويه الحلقات غير المشاهدة</string>
@@ -993,6 +1018,8 @@
     <string name="layout_episode_options_overlay_blur_desc">استخدام تنسيق ملء الشاشة مع صورة حلقة مموهة.</string>
     <string name="layout_blur_cw_next_up">تمويه الحلقات غير المشاهدة في متابعة المشاهدة</string>
     <string name="layout_blur_cw_next_up_sub">تمويه صور الحلقات غير المشاهدة في متابعة المشاهدة لتجنب حرق الأحداث.</string>
+    <string name="layout_blur_calendar">تمويه الحلقات غير المشاهدة في التقويم</string>
+    <string name="layout_blur_calendar_sub">لا تعرض بطاقات الملصقات صور الحلقات المصغرة، لذا يقتصر هذا الإعداد على تقويم الحلقات.</string>
     <string name="layout_next_up_furthest_episode">التالي من أبعد حلقة شاهدتها</string>
     <string name="layout_next_up_furthest_episode_sub">يحدد الحلقة التالية بناءً على أبعد حلقة شاهدتها. أوقف هذا الخيار عند إعادة مشاهدة المسلسل ليعتمد على آخر حلقة شاهدتها.</string>
     <string name="layout_show_unaired_next_up">إظهار الحلقات غير المعروضة بعد</string>
@@ -1287,6 +1314,8 @@
     <string name="debrid_formatter_configure">فتح محرر الويب</string>
     <string name="debrid_formatter_reset_title">إعادة تعيين التنسيق</string>
     <string name="debrid_formatter_reset_subtitle">استعادة التنسيق الافتراضي للمصدر.</string>
+    <string name="debrid_format_server_results">استخدامها مع خوادم الوسائط</string>
+    <string name="debrid_format_server_results_description">عرض نتائج خوادم الوسائط بهذه القوالب بدلًا من تفاصيلها المعتادة.</string>
     <string name="debrid_formatter_qr_instruction">امسح رمز QR بهاتفك لضبط إعدادات مصادر ديبريد.</string>
     <string name="settings_stream_badges_section">شارات Fusion</string>
     <string name="settings_stream_size_badges_title">شارات الحجم</string>
@@ -1676,6 +1705,8 @@
     <string name="settings_p2p_profile_fast_description">يستخدم عددًا أكبر من الاتصالات للتورنتات التي يصعب تنزيلها أو ذات معدل البت العالي</string>
     <string name="settings_p2p_cache_size_title">حجم ذاكرة التورنت المؤقتة</string>
     <string name="settings_p2p_cache_size_description">بيانات التورنت المنزّلة المحفوظة على هذا الجهاز لإعادة تشغيل أسرع</string>
+    <string name="settings_p2p_cache_memory_only">الذاكرة فقط</string>
+    <string name="settings_p2p_cache_memory_only_description">تبقى بيانات التورنت في الذاكرة ولا تُكتب على التخزين أبدًا. والرجوع للخلف يعيد تنزيلها.</string>
     <string name="settings_p2p_cache_none">لا توجد ذاكرة مؤقتة دائمة</string>
     <string name="settings_p2p_cache_2_gb">2 GB</string>
     <string name="settings_p2p_cache_5_gb">5 GB</string>
@@ -1832,7 +1863,7 @@
     <string name="subtitle_dialog_title">الترجمات</string>
     <string name="subtitle_no_builtin">لا توجد ترجمات مدمجة متاحة</string>
     <string name="subtitle_loading_addon">جارٍ تحميل الترجمات من الإضافات\u2026</string>
-    <string name="subtitle_no_addon">لا توجد ترجمات متاحة من الإضافات</string>
+    <string name="subtitle_no_subtitles_found">لا توجد ترجمات</string>
     <string name="subtitle_text_color">لون النص</string>
     <string name="subtitle_outline_color">لون الإطار</string>
     <string name="subtitle_reset_defaults">استعادة الافتراضيات</string>
@@ -1854,6 +1885,7 @@
     <string name="subtitle_off">معطّل</string>
     <string name="subtitle_style_title">نمط الترجمة</string>
     <string name="subtitle_style_customize">تخصيص</string>
+    <string name="subtitle_style_customize_ass">تخصيص تنسيق ASS/SSA</string>
     <string name="subtitle_style_color">اللون</string>
     <string name="subtitle_style_reset">إعادة ضبط</string>
     <string name="subtitle_style_font_size">حجم الخط</string>
@@ -1934,6 +1966,29 @@
     <!-- LibraryScreen -->
     <string name="library_syncing">جارٍ مزامنة مكتبة Trakt…</string>
     <string name="library_title">المكتبة</string>
+    <string name="calendar_title">التقويم</string>
+    <string name="calendar_today">اليوم</string>
+    <string name="calendar_tomorrow">غدًا</string>
+    <string name="calendar_yesterday">أمس</string>
+    <string name="calendar_updating">جارٍ التحديث…</string>
+    <string name="calendar_empty_title">لا حلقات قادمة</string>
+    <string name="calendar_empty_subtitle">ستظهر هنا الحلقات الجديدة من المسلسلات الموجودة في مكتبتك والمسلسلات التي تتابعها</string>
+    <string name="calendar_view_month">الشهر</string>
+    <string name="calendar_view_agenda">الجدول</string>
+    <string name="calendar_previous_month">الشهر السابق</string>
+    <string name="calendar_next_month">الشهر التالي</string>
+    <string name="calendar_day_empty">لا حلقات مجدولة</string>
+    <string name="calendar_aired">عُرضت</string>
+    <string name="calendar_upcoming">القادمة</string>
+    <string name="calendar_premiere">العرض الأول</string>
+    <string name="calendar_next_airing">العرض القادم: %1$s</string>
+    <plurals name="calendar_episode_count">
+        <item quantity="one">حلقة واحدة</item>
+        <item quantity="two">حلقتان</item>
+        <item quantity="few">%d حلقات</item>
+        <item quantity="many">%d حلقة</item>
+        <item quantity="other">%d حلقة</item>
+    </plurals>
     <string name="library_filter_list">القائمة</string>
     <string name="library_filter_type">النوع</string>
     <string name="library_filter_sort">الترتيب</string>
@@ -2249,6 +2304,7 @@
     <string name="nav_discover">استكشاف</string>
     <string name="nav_search">البحث</string>
     <string name="nav_library">المكتبة</string>
+    <string name="nav_calendar">التقويم</string>
     <string name="nav_addons">الإضافات</string>
     <string name="nav_movies">أفلام</string>
     <string name="nav_series">مسلسلات</string>
@@ -2267,6 +2323,10 @@
     <string name="update_close">إغلاق</string>
     <string name="update_open_settings">فتح الإعدادات</string>
     <string name="update_install">تثبيت</string>
+    <string name="update_optimized_install_title">سيُغلق التطبيق أثناء هذا التحديث</string>
+    <string name="update_optimized_install_message">عند تفعيل التثبيت المحسّن، يُغلق التطبيق أثناء تثبيت نظام Android للتحديث وتحسينه، ولا يمكن فتحه حتى تكتمل العملية. قد يستغرق ذلك نحو دقيقة، وهذا أمر طبيعي. انتظر ثم أعد فتح التطبيق.</string>
+    <string name="update_optimized_install_message_reopens">عند تفعيل التثبيت المحسّن، يُغلق التطبيق أثناء تثبيت نظام Android للتحديث وتحسينه، ولا يمكن فتحه حتى تكتمل العملية. قد يستغرق ذلك نحو دقيقة، وهذا أمر طبيعي. سيُفتح التطبيق تلقائيًا عند الانتهاء.</string>
+    <string name="update_use_system_installer">استخدام مثبّت Android دون تحسين</string>
     <string name="update_ignore">تجاهل</string>
 
     <!-- Update flow errors -->
@@ -3400,6 +3460,13 @@
     <string name="stream_test_btn_start">بدء الاختبار</string>
     <string name="stream_test_card_title">اختبار سرعة آخر بث تم تشغيله</string>
     <string name="stream_test_error_connection">فشل الاتصال. قد تكون انتهت صلاحية رابط آخر بث تم تشغيله، أو أصبح غير قابل للوصول. شغّل الفيديو من جديد وأعد المحاولة.</string>
+    <string name="player_finding_next_stream">جارٍ البحث عن البث التالي…</string>
+    <string name="player_trying_next_stream">جارٍ تجربة البث التالي (المحاولة %1$d)…</string>
+    <string name="player_stream_fallback_exhausted">لا توجد بثوث أخرى تعمل. اختر مصدرًا آخر أو أعد المحاولة.</string>
+    <string name="usenet_builtin_addon_title">Usenet المدمج</string>
+    <string name="usenet_builtin_addon_desc">نتائج من مزوّدي NNTP ومفهرسي Newznab الخاصين بك. انقله لتحديد موضع عرضه في القائمة.</string>
+    <string name="usenet_fallback">الرجوع التلقائي إلى Usenet</string>
+    <string name="usenet_fallback_description">إذا فشل بث Usenet، جرّب مصادر Usenet التالية حتى حد المحاولات الذي ضبطته. بثوث التورنت وغيرها لا تتبدل تلقائيًا أبدًا.</string>
     <string name="random_episode_title">تشغيل عشوائي</string>
     <string name="layout_random_episode_sub">تشغيل حلقات عشوائية من أي مسلسل. إيقاف هذا الخيار يوقف التشغيل العشوائي مؤقتًا.</string>
     <string name="random_episode_unwatched">حلقات غير مشاهدة</string>
@@ -3439,6 +3506,15 @@
     <string name="autosync_status_title">حالة المزامنة التلقائية</string>
     <string name="stream_resume_from_time">استئناف من %1$s</string>
     <string name="stream_resume_from_percent">استئناف من %1$d%%</string>
+    <string name="player_disc_titles">عناوين القرص</string>
+    <string name="player_disc_title_feature">الفيلم · %1$d دقيقة</string>
+    <string name="player_disc_title_extra">إضافي · %1$d دقيقة</string>
+    <string name="player_disc_title_subtitles">ترجمة %1$s</string>
+    <string name="player_disc_title_failed">تعذّر تشغيل هذا العنوان</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">%d مقطع</item>
+        <item quantity="other">%d مقاطع</item>
+    </plurals>
     <string name="stream_test_error_prefix">خطأ: %1$s</string>
     <string name="stream_test_label_baseline">اتصال مفرد قياسي (خط الأساس)</string>
     <string name="stream_test_label_parallel1">اتصال متوازٍ (الاتصالات: ‎1)</string>
@@ -3479,6 +3555,27 @@
     <string name="tracking_simkl_anime_id_imdb">تفضيل IMDB</string>
     <string name="tracking_simkl_anime_id_kitsu">تفضيل Kitsu</string>
     <string name="tracking_simkl_anime_id_tvdb">تفضيل TVDB</string>
+    <string name="settings_tracking_completion_title">حد المشاهدة</string>
+    <string name="settings_tracking_completion_subtitle">النسبة المئوية من التشغيل المطلوبة لتعليم العنوان كمُشاهَد. علامات شارة النهاية لها الأولوية عند توفرها.</string>
+    <string name="settings_tracking_completion_value">%1$s%%</string>
+    <string name="settings_tracking_rewatch_title">تتبّع إعادة المشاهدة</string>
+    <string name="settings_tracking_rewatch_subtitle">سجّل المشاهدات المتكررة للعناوين المنتهية منذ أكثر من يومين كجلسات إعادة مشاهدة منفصلة على Simkl، وتتبّع الجلسات النشطة في متابعة المشاهدة.</string>
+    <string name="settings_tracking_rewatch_dialog_title">تتبّع إعادة المشاهدة</string>
+    <string name="settings_tracking_rewatch_dialog_subtitle">جلسات إعادة المشاهدة تتطلب Simkl PRO أو VIP، وتُنشأ فقط للعناوين التي أنهيتها بالفعل.</string>
+    <string name="settings_tracking_rewatch_off">معطّل</string>
+    <string name="settings_tracking_rewatch_off_subtitle">لا تسجّل المشاهدات المتكررة على Simkl ولا تعرض جلسات إعادة المشاهدة النشطة في متابعة المشاهدة.</string>
+    <string name="settings_tracking_rewatch_semi">شبه تلقائي</string>
+    <string name="settings_tracking_rewatch_semi_subtitle">اسأل مرة واحدة قبل بدء جلسة إعادة مشاهدة جديدة. وبمجرد تفعيلها، تُسجَّل باقي حلقات الجولة تلقائيًا.</string>
+    <string name="settings_tracking_rewatch_automatic">تلقائي</string>
+    <string name="settings_tracking_rewatch_automatic_subtitle">ابدأ جلسة إعادة مشاهدة تلقائيًا وسجّل المشاهدات المتكررة كلما أعدت تشغيل عنوان مكتمل.</string>
+    <string name="settings_tracking_rewatch_pro_title">تتبّع إعادة المشاهدة يتطلب Simkl PRO أو VIP.</string>
+    <string name="settings_tracking_rewatch_pro_description">يسجّل Simkl إعادة المشاهدة لحسابات Pro أو VIP فقط. والجلسات الموجودة على حسابك في Simkl تبقى حتى لو تغيّرت خطتك.</string>
+    <string name="settings_tracking_rewatch_pro_upgrade">ترقية</string>
+    <string name="settings_tracking_rewatch_pro_not_now">ليس الآن</string>
+    <string name="rewatch_prompt_title">سبق أن أنهيت هذا العنوان.</string>
+    <string name="rewatch_prompt_subtitle">بدء جلسة إعادة مشاهدة على Simkl؟</string>
+    <string name="rewatch_prompt_confirm">نعم</string>
+    <string name="rewatch_prompt_dismiss">لا</string>
     <string name="tracking_simkl_anime_id_mal">تفضيل MyAnimeList</string>
     <string name="tracking_simkl_anime_id_subtitle">يتحكم في طريقة تعريف مسلسلات الأنمي. فاختيار MAL أو Kitsu يجعل لكل موسم سجلًا مستقلًا بدل دمجه مع غيره تحت مُعرِّف IMDB واحد.</string>
     <string name="tracking_simkl_anime_id_title">تفضيل مُعرِّف الأنمي</string>
@@ -3519,6 +3616,7 @@
     <string name="web_debrid_per_quality">حسب الجودة</string>
     <string name="web_debrid_per_resolution">حسب الدقة</string>
     <string name="web_debrid_restore_default">استعادة الإعدادات الافتراضية</string>
+    <string name="web_debrid_preset_detailed">الإعداد المسبق المفصّل</string>
     <string name="web_debrid_save_settings">حفظ الإعدادات</string>
     <string name="web_debrid_status_load_error">تعذر تحميل إعدادات الديبريد</string>
     <string name="web_debrid_stream_rules">قواعد المصادر</string>
