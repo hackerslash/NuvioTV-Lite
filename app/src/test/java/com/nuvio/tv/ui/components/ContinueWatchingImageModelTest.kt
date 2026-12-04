@@ -246,4 +246,27 @@ class ContinueWatchingImageModelTest {
         assertTrue(urls.isEmpty())
         assertTrue(urls.add("poster.jpg"))
     }
+
+    @Test
+    fun `series artwork given as the episode thumbnail is not blurred`() {
+        val sameAsBackdrop = nextUp(poster = "poster.jpg", backdrop = "backdrop.jpg", thumbnail = "backdrop.jpg", hasAired = false)
+        val sameAsPoster = nextUp(poster = "poster.jpg", backdrop = null, thumbnail = "poster.jpg")
+
+        assertFalse(
+            continueWatchingShouldBlur(
+                item = sameAsBackdrop,
+                blurUnwatchedEpisodes = true,
+                useEpisodeThumbnails = true,
+                preferPosterArtwork = false
+            )
+        )
+        assertFalse(
+            continueWatchingShouldBlur(
+                item = sameAsPoster,
+                blurUnwatchedEpisodes = true,
+                useEpisodeThumbnails = true,
+                preferPosterArtwork = false
+            )
+        )
+    }
 }

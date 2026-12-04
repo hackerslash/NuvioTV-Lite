@@ -32,6 +32,12 @@ internal fun HomeViewModel.createShuffleHomeState(): StateFlow<HomeUiState> =
         .map { profile -> profile.available && profile.shows.values.any { it.enabled } }
         .distinctUntilChanged()
         .flatMapLatest { active -> if (active) shuffledHomeState() else _uiState }
+        .let { home ->
+            val premiereOverlay = LibraryPremiereOverlay()
+            combine(home, libraryPremiereCardsFlow()) { state, premieres ->
+                premiereOverlay.apply(state, premieres, continueWatchingSortMode)
+            }
+        }
         .stateIn(viewModelScope, SharingStarted.Eagerly, _uiState.value)
 
 private fun HomeViewModel.shuffledHomeState(): Flow<HomeUiState> = channelFlow {
