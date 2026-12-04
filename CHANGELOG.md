@@ -12,6 +12,33 @@ channel.
 
 Lite numbering restarted at 2.0.0 after 1.4.10; it is independent of upstream's version.
 
+## v2.5.0-lite — 2026-12-04
+
+**Episode Calendar:** a new agenda and month view tracks upcoming episodes of the series you follow, and premieres of library series appear in Continue Watching.
+
+### Fixed in Lite
+- A Kotlin compile break in upstream's MKV chapter loader is fixed for Lite's OkHttp, so chapters keep loading.
+
+### Synced with upstream NuvioTV (1.2.0-beta.5)
+- [upstream] Episode Calendar with agenda and month views, premiere badges and new-season markers that follow your watch history, Simkl and MDBList. @tapframe @skoruppa
+- [upstream] Continue Watching shows premieres of never-watched library series and drops stale or finished resumes. @skoruppa @ofers
+- [upstream] ClearKey DRM streams play on ExoPlayer and libmpv, and Watch Party shares the host's keys with guests. @WhiteGiso
+- [upstream] Usenet and media server results can use the Debrid formatting templates, and Usenet matching keeps same-name series apart. @kernexshadow
+- [upstream] Optimized update installs are now opt-in and ask for confirmation the first time. @kernexshadow
+- [upstream] The Modern layout gains optional poster labels, Classic cards auto-scroll descriptions, and the hero auto-advances while focused. @skoruppa
+- [upstream] P2P can use a memory-only torrent cache, and the Nuvio Engine is updated to 0.1.7. @skoruppa @tapframe
+- [upstream] MPV defaults to hardware-direct decoding on mpv-android-lib 0.2.2, and playback requests retry blocked User-Agents. @skoruppa @halibiram
+- [upstream] Addon subtitles served as ZIP archives or season packs load the right file. @kernexshadow
+- [upstream] Startup does less work in meta mapping, MDBList and catalog cards, with regenerated baseline profiles. @skoruppa @kernexshadow
+- [upstream] MKV Cues are read in one request and MDBList ratings show with the first details frame. @kernexshadow
+- [upstream] Full RTL support across focus, animations, gradients, icons and web config pages, plus Hebrew. @haveAnIssue
+- [upstream] Fixes for buffering pause, MPV startup pause and content warnings, Discover pagination, addon delete crash, collection hero video and binge chapters. @DAnaeto @KhooLy @kernexshadow
+- [upstream] Translation updates for Arabic, Dutch, French, Greek, Hungarian, Italian, Latin American Spanish, Polish, Romanian and Slovak.
+
+### Kept lean for Lite
+- Cold start still publishes the restored account before validating it, now without upstream's removed auth diagnostics.
+- Home still skips the episode-shuffle pipeline until a show has shuffle on, with the new premiere overlay applied on top.
+
 ## v2.4.7-lite — 2026-11-26
 
 **Built-in Usenet and Audio Sync:** Lite now streams from your own NNTP providers and Newznab indexers, and can sync subtitles to the spoken audio.
