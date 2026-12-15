@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -81,7 +83,7 @@ import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Visibility
@@ -160,8 +162,7 @@ fun HeroContentSection(
     var logoLoadFailed by remember(meta.logo) { mutableStateOf(false) }
     val shouldShowLogo =
         !meta.logo.isNullOrBlank() &&
-            !logoLoadFailed &&
-            !(isTrailerPlaying && hideLogoDuringTrailer)
+            !logoLoadFailed
     val libraryAddPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.library_add_plus)
     val trailerPainter = rememberRawSvgPainter(rawIconRes = com.nuvio.tv.R.raw.trailer_play_button)
     val strCreator = stringResource(R.string.hero_creator)
@@ -179,19 +180,32 @@ fun HeroContentSection(
         }
     }
 
+    // When the logo is hidden for the trailer it stays in layout (so nothing jumps) and the
+    // whole block slides down and fades together. Leaving the trailer snaps back instantly.
+    val hideForTrailer = isTrailerPlaying && hideLogoDuringTrailer
+    val hideSlideOffset by animateDpAsState(
+        targetValue = if (hideForTrailer) 140.dp else 0.dp,
+        animationSpec = if (hideForTrailer) tween(600) else snap(),
+        label = "heroHideSlide"
+    )
+    val logoHideAlpha by animateFloatAsState(
+        targetValue = if (hideForTrailer) 0f else 1f,
+        animationSpec = if (hideForTrailer) tween(NuvioMotion.tokens.durations.overlay) else snap(),
+        label = "logoHideAlpha"
+    )
     // Animate logo properties for trailer mode
     val logoHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) 60.dp else 100.dp,
+        targetValue = if (isTrailerPlaying && !hideLogoDuringTrailer) 60.dp else 100.dp,
         animationSpec = tween(600),
         label = "logoHeight"
     )
     val logoBottomPadding by animateDpAsState(
-        targetValue = if (isTrailerPlaying) NuvioTheme.spacing.xl else NuvioTheme.spacing.lg,
+        targetValue = if (isTrailerPlaying && !hideLogoDuringTrailer) NuvioTheme.spacing.xl else NuvioTheme.spacing.lg,
         animationSpec = tween(600),
         label = "logoPadding"
     )
     val logoMaxWidth by animateFloatAsState(
-        targetValue = if (isTrailerPlaying) 0.25f else 0.4f,
+        targetValue = if (isTrailerPlaying && !hideLogoDuringTrailer) 0.25f else 0.4f,
         animationSpec = tween(600),
         label = "logoWidth"
     )
@@ -212,6 +226,7 @@ fun HeroContentSection(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .graphicsLayer { translationY = hideSlideOffset.toPx() }
                 .animateContentSize(
                     animationSpec = tween(600)
                 )
@@ -227,7 +242,8 @@ fun HeroContentSection(
                     modifier = Modifier
                         .height(logoHeight)
                         .fillMaxWidth(logoMaxWidth)
-                        .padding(bottom = logoBottomPadding),
+                        .padding(bottom = logoBottomPadding)
+                        .graphicsLayer { alpha = logoHideAlpha },
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.CenterStart
                 )
@@ -286,7 +302,7 @@ fun HeroContentSection(
                         )
 
                         ActionIconButton(
-                            icon = if (isInLibrary) Icons.Default.Check else null,
+                            icon = if (isInLibrary) Icons.Default.Bookmark else null,
                             painter = if (!isInLibrary) {
                                 libraryAddPainter
                             } else {
