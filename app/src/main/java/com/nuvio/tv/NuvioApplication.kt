@@ -1,9 +1,15 @@
 package com.nuvio.tv
 
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.os.Build
+import android.os.Bundle
 import android.os.StrictMode
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.network.CacheStrategy
@@ -41,7 +47,9 @@ import com.nuvio.tv.data.mediaserver.plex.PlexArtworkSigner
 import com.nuvio.tv.data.mediaserver.silo.SiloArtworkInterceptor
 import com.nuvio.tv.data.mediaserver.silo.SiloArtworkRefresher
 import com.nuvio.tv.data.simkl.SimklAnimeIdPreferenceHolder
+import com.nuvio.tv.ui.screens.home.HomeCatalogPrefetcher
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import dagger.Lazy
 import dagger.hilt.android.HiltAndroidApp
 import okhttp3.Cookie
 import okhttp3.CookieJar
@@ -54,13 +62,24 @@ import javax.inject.Inject
 @HiltAndroidApp
 class NuvioApplication : Application(), SingletonImageLoader.Factory {
 
-    @Inject lateinit var androidTvChannelSyncService: AndroidTvChannelSyncService
+    @Inject lateinit var androidTvChannelSyncService: Lazy<AndroidTvChannelSyncService>
     @Inject lateinit var sentrySettingsDataStore: SentrySettingsDataStore
     @Inject lateinit var imagePerformancePreferences: ImagePerformancePreferences
     @Inject lateinit var simklAnimeIdPreferenceHolder: SimklAnimeIdPreferenceHolder
-    @Inject lateinit var serverUserStateProjection: dagger.Lazy<ServerUserStateProjection>
-    @Inject lateinit var plexArtworkSigner: dagger.Lazy<PlexArtworkSigner>
-    @Inject lateinit var siloArtworkRefresher: dagger.Lazy<SiloArtworkRefresher>
+    @Inject lateinit var serverUserStateProjection: Lazy<ServerUserStateProjection>
+    @Inject lateinit var plexArtworkSigner: Lazy<PlexArtworkSigner>
+    @Inject lateinit var siloArtworkRefresher: Lazy<SiloArtworkRefresher>
+    @Inject lateinit var homeCatalogPrefetcher: Lazy<HomeCatalogPrefetcher>
+
+    private val appStartupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val deferredServicesStarted = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    fun startDeferredServices() {
+        if (AppFeaturePolicy.liteMode || !deferredServicesStarted.compareAndSet(false, true)) return
+        appStartupScope.launch {
+            androidTvChannelSyncService.get().start()
+        }
+    }
 
     companion object {
         /**
@@ -101,6 +120,20 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         MemoryBudget.init()
         super.onCreate()
         registerActivityLifecycleCallbacks(com.nuvio.tv.core.usenet.UsenetAppLifecycle())
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {
+                if (activity is MainActivity) {
+                    appStartupScope.launch { homeCatalogPrefetcher.get().startIfNeeded() }
+                    appStartupScope.launch { serverUserStateProjection.get().start() }
+                }
+            }
+            override fun onActivityStarted(activity: Activity) = Unit
+            override fun onActivityResumed(activity: Activity) = Unit
+            override fun onActivityPaused(activity: Activity) = Unit
+            override fun onActivityStopped(activity: Activity) = Unit
+            override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+            override fun onActivityDestroyed(activity: Activity) = Unit
+        })
         // Lite edition skips crash reporting (Sentry SDK footprint + a blocking
         // DataStore read on the main thread) and the Android TV launcher-channel sync
         // (the JobService/boot receiver are stripped from the lite manifest).
@@ -108,14 +141,9 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
             SentryInitializer.start(this, sentrySettingsDataStore)
         }
         PluginRuntimeHooks.onApplicationCreate(this)
-        if (!AppFeaturePolicy.liteMode) {
-            androidTvChannelSyncService.start()
-        }
         // Opt-in memory diagnostics: always on for the Lite edition and debug builds.
         MemoryDiagnostics.enabled = AppFeaturePolicy.liteMode || BuildConfig.IS_DEBUG_BUILD
         MemoryDiagnostics.snapshot(this, "app-onCreate")
-        // Its graph pulls in TMDB, meta and watch-progress singletons; build it off the main thread.
-        Thread { serverUserStateProjection.get().start() }.start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.
         // SharedPreferences reads are fast (cached in memory after first access).
         val tag = getSharedPreferences("app_locale", Context.MODE_PRIVATE)

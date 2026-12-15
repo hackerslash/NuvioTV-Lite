@@ -69,6 +69,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.ui.components.LaunchAnimationPreference
 import com.nuvio.tv.core.device.DeviceMemoryTier
 import com.nuvio.tv.data.local.Dv7HandlingMode
 import com.nuvio.tv.data.local.InternalPlayerEngine
@@ -88,6 +89,7 @@ import java.net.URL
 private interface ClearCwCacheEntryPoint {
     fun cwEnrichmentCache(): com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
     fun calendarRepository(): com.nuvio.tv.core.calendar.CalendarRepository
+    fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
 }
 
 @dagger.hilt.EntryPoint
@@ -536,6 +538,21 @@ fun AdvancedSettingsContent(
                         }
                     }
                 )
+                if (AppFeaturePolicy.liteMode) {
+                    var launchAnimationEnabled by remember {
+                        mutableStateOf(LaunchAnimationPreference.isEnabled(context))
+                    }
+                    SettingsToggleRow(
+                        title = stringResource(R.string.appearance_launch_animation),
+                        subtitle = stringResource(R.string.appearance_launch_animation_subtitle),
+                        checked = launchAnimationEnabled,
+                        enabled = startupSplashEnabled,
+                        onToggle = {
+                            launchAnimationEnabled = !launchAnimationEnabled
+                            LaunchAnimationPreference.setEnabled(context, launchAnimationEnabled)
+                        }
+                    )
+                }
                 val rememberLastProfileEnabled by profileManager.rememberLastProfileEnabled.collectAsState()
                 SettingsToggleRow(
                     title = stringResource(R.string.advanced_remember_last_profile),
@@ -793,13 +810,15 @@ fun AdvancedSettingsContent(
                     },
                     onClick = {
                         if (!cleared) {
+                            val entryPoint = dagger.hilt.android.EntryPointAccessors
+                                .fromApplication(
+                                    context.applicationContext,
+                                    ClearCwCacheEntryPoint::class.java
+                                )
+                            // The profile the user cleared from, before any switch can land.
+                            val profileId = entryPoint.profileManager().activeProfileId.value
                             scope.launch {
-                                val entryPoint = dagger.hilt.android.EntryPointAccessors
-                                    .fromApplication(
-                                        context.applicationContext,
-                                        ClearCwCacheEntryPoint::class.java
-                                    )
-                                entryPoint.cwEnrichmentCache().clearAll()
+                                entryPoint.cwEnrichmentCache().clearAll(profileId)
                                 entryPoint.calendarRepository().expireAll()
                                 cleared = true
                             }

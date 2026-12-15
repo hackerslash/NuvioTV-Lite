@@ -1,11 +1,7 @@
 package com.nuvio.tv.core.image
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import com.nuvio.tv.core.device.DeviceMemoryTier
 
 /**
@@ -14,19 +10,11 @@ import com.nuvio.tv.core.device.DeviceMemoryTier
  */
 @Composable
 fun rememberImageRevalidationKey(imageUrl: String?): Int {
-    var version by remember(imageUrl) { mutableIntStateOf(0) }
-
-    // Stale-while-revalidate is off here, so the bus never emits — skip the per-poster
-    // collector. The flag is fixed for the process, so this branch is stable.
-    if (imageUrl != null && !DeviceMemoryTier.dropsOptionalWork) {
-        LaunchedEffect(imageUrl) {
-            ImageInvalidationBus.events.collect { invalidatedUrl ->
-                if (invalidatedUrl == imageUrl) {
-                    version++
-                }
-            }
-        }
+    // Stale-while-revalidate is off here, so the bus never emits. Fixed for the process.
+    if (imageUrl == null || DeviceMemoryTier.dropsOptionalWork) return 0
+    val (counterState, baseline) = remember(imageUrl) {
+        val state = ImageInvalidationBus.counterFor(imageUrl)
+        state to state.intValue
     }
-
-    return version
+    return counterState.intValue - baseline
 }
