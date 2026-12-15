@@ -12,6 +12,42 @@ channel.
 
 Lite numbering restarted at 2.0.0 after 1.4.10; it is independent of upstream's version.
 
+## v2.5.1-lite — 2026-12-15
+
+**Faster Home and smarter subtitle sync:** Home opens sooner and scrolls more smoothly, and AutoSync applies corrections while it is still searching.
+
+### New in Lite
+- The animated launch intro is optional and off by default, under Settings → Advanced → Startup & exit.
+
+### Fixed in Lite
+- The new library badge builds its lookup off the main thread, so large libraries do not stall Home.
+
+### Synced with upstream NuvioTV (1.2.0-beta.6)
+- [upstream] Home prefetches its first catalogs, redraws only the focused card, and keeps the hero backdrop alive between focus moves. @Niklaus1911
+- [upstream] Switching profiles no longer mixes Continue Watching, watched badges, shuffle or hero art between profiles. @Niklaus1911
+- [upstream] AutoSync corrects embedded-subtitle timing progressively and handles different cuts, and Audio Sync matches speech more reliably. @DavidVamaiotu
+- [upstream] The CC button gains a subtitle sync panel and a quick subtitle toggle. @skoruppa
+- [upstream] Trakt sync is rebuilt on stored snapshots, so it fetches only what changed once Lite has a Trakt key. @skoruppa @kernexshadow
+- [upstream] Catalog cards mark titles already in your library, with a setting to turn the badge off. @skoruppa
+- [upstream] Usenet gains ordered filters, sorting, languages, title search, and per-indexer User-Agents, categories and timeouts. @haaihond @kernexshadow
+- [upstream] Auto frame rate now detects the frame rate of HLS streams. @halibiram
+- [upstream] Right-to-left subtitles show brackets, punctuation and numbers in the right order. @halibiram
+- [upstream] Playback can continue without sound when the audio track's DRM fails. @WhiteGiso
+- [upstream] Stream info shows Dolby Vision enhancement layer and CM version. @kernexshadow
+- [upstream] Percentage-only resumes use the stream's real duration and no longer flash the first frame. @kernexshadow @skoruppa
+- [upstream] Premiere cards gain descriptions and tighter matching, with settings to hide premieres and the calendar. @skoruppa
+- [upstream] Details focuses the Next Up episode, and catalog order and collections move to Content & Discovery. @DAnaeto @skoruppa
+- [upstream] Unwatched-thumbnail blur runs at a quarter of the size, and the Nuvio Engine is updated to 0.1.8. @kernexshadow @tapframe
+- [upstream] Fixes for TrueHD crashes on 32-bit devices, Blu-ray seeking, a shrinking hero list and profile deletion. @halibiram @Niklaus1911
+- [upstream] Fixes for the Chromecast keyboard freeze in Search, false debrid "link expired" errors, season focus and collection scrolling. @kernexshadow @rjshrjndrn @halibiram @uHleaf
+- [upstream] Translation updates for Arabic, Croatian, Dutch, French, Greek, Hebrew, Hungarian, Italian, Latin American Spanish, Polish, Romanian, Serbian, Slovak, Slovenian, Swedish, Turkish and Vietnamese.
+
+### Kept lean for Lite
+- Low-RAM devices load two catalogs at startup instead of four, so Home does not spike memory.
+- Catalogs stay cached for five minutes on top of upstream's new startup prefetch.
+- In-app trailers stay off, including upstream's new direct-URL addon trailers.
+- Android TV launcher channels stay off, including in upstream's new deferred startup.
+
 ## v2.5.0-lite — 2026-12-04
 
 **Episode Calendar:** a new agenda and month view tracks upcoming episodes of the series you follow, and premieres of library series appear in Continue Watching.
