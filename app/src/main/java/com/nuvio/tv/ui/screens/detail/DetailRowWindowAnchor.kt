@@ -52,9 +52,9 @@ fun LazyListState.keepDetailRowWindow(
     // Unobserved: the anchor updates on every scroll step, and observing it here would
     // recompose the whole row with it. Only an ids change needs to act on it.
     if (itemIds.isNotEmpty()) Snapshot.withoutReadObservation {
-        val index = firstVisibleItemIndex
         val idsChanged = handledInitial && seenIds != itemIds
         if (!handledInitial || idsChanged) {
+            val index = firstVisibleItemIndex
             if (handledInitial || anchorId != null) {
                 val target = anchorId?.let { id -> itemIds.indexOf(id).takeIf { it >= 0 } }
                 if (target != null && target != index) {

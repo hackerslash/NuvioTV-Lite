@@ -40,7 +40,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.AbsoluteAlignment
@@ -776,9 +778,10 @@ private fun LeftContentSection(
                 )
                 if (episodeName != null) {
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
+                    val localizedEpisodeName = episodeName.localizeEpisodeTitle(LocalContext.current)
                     Text(
-                        text = episodeName.localizeEpisodeTitle(LocalContext.current),
-                        style = MaterialTheme.typography.bodyLarge,
+                        text = localizedEpisodeName,
+                        style = MaterialTheme.typography.bodyLarge.directedFor(localizedEpisodeName),
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -1280,11 +1283,14 @@ private fun StreamsList(
     // Load more streams when scrolling near the bottom of the current page. Read through
     // snapshotFlow, not in composition: the last visible index changes on every row the focus
     // moves through, and observing it here would recompose the whole list each time.
+    val currentOnExpandStreams by rememberUpdatedState(onExpandStreams)
     LaunchedEffect(streamListState, streams.size) {
-        androidx.compose.runtime.snapshotFlow {
+        snapshotFlow {
             streamListState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
         }.collect { lastVisibleIndex ->
-            if (lastVisibleIndex >= streams.size - 20) onExpandStreams()
+            if (lastVisibleIndex >= streams.size - 20) {
+                currentOnExpandStreams()
+            }
         }
     }
 
@@ -1437,7 +1443,6 @@ private fun StreamCard(
     val streamDescription = remember(stream) { stream.getDisplayDescription() }
     val hasBadges = stream.badges.isNotEmpty() || (showFileSizeBadges && stream.behaviorHints?.videoSize != null) || reserveBadgeSpace
     val cardShape = RoundedCornerShape(NuvioTheme.radii.md)
-    val hasGradientFocusRing = NuvioTheme.palette.focusRingGradient.size > 1
 
     var isFocused by remember { mutableStateOf(false) }
 
@@ -1481,17 +1486,13 @@ private fun StreamCard(
             focusedContainerColor = NuvioTheme.colors.BackgroundElevated
         ),
         shape = CardDefaults.shape(shape = cardShape),
-        border = if (hasGradientFocusRing) {
-            CardDefaults.border(
-                border = outlineBorder(outlined, cardShape),
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = cardShape
-                )
+        border = CardDefaults.border(
+            border = outlineBorder(outlined, cardShape),
+            focusedBorder = Border(
+                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                shape = cardShape
             )
-        } else {
-            CardDefaults.border(border = outlineBorder(outlined, cardShape))
-        },
+        ),
         scale = CardDefaults.scale(focusedScale = 1f)
     ) {
         Row(
