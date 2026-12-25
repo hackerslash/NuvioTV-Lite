@@ -370,7 +370,7 @@ class StreamRepositoryPluginIsolationTest {
 
     private suspend fun assertPluginProviderNames(groupByRepository: Boolean) {
         val scrapers = listOf(
-            compatibleScraper().copy(id = "first", name = "First provider"),
+            compatibleScraper().copy(id = "first", name = "First provider", logo = ADDON_LOGO),
             compatibleScraper().copy(id = "second", name = "Second provider")
         )
         val harness = newHarness(scrapers)
@@ -410,6 +410,10 @@ class StreamRepositoryPluginIsolationTest {
                 )
             }.sorted(),
             streams.mapNotNull { it.behaviorHints?.bingeGroup }.sorted()
+        )
+        assertEquals(
+            listOf(ADDON_LOGO, null),
+            streams.sortedBy { it.pluginSourceName }.map { it.addonLogo }
         )
         assertEquals(listOf("Shared title", "Shared title"), streams.map { it.title })
         assertTrue(streams.all { stream ->

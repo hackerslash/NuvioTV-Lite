@@ -8,6 +8,7 @@ import androidx.media3.container.Mp4Box
 import androidx.media3.extractor.GaplessInfoHolder
 import androidx.media3.extractor.mp4.BoxParser
 import androidx.media3.extractor.mp4.TrackSampleTable
+import com.nuvio.tv.core.device.DeviceMemoryTier
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.ui.screens.player.SubtitleSyncCue
 import kotlinx.coroutines.CancellationException
@@ -156,8 +157,11 @@ internal object EmbeddedSubtitleTimelineLoader {
     ) {
         scope.launch {
             val loaded = load(sourceUrl, sourceHeaders)
-            if (loaded != null && loaded.tracks.isNotEmpty()) {
-                AutomaticSubtitleSync.warmIndexedReferences(loaded)
+            // Low-RAM boxes prepare references only when AutoSync runs, not while playback starts.
+            if (loaded != null && loaded.tracks.isNotEmpty() && !DeviceMemoryTier.isLowRam) {
+                withContext(AutomaticSubtitleSync.autoSyncDispatcher) {
+                    AutomaticSubtitleSync.warmIndexedReferences(loaded)
+                }
             }
         }
     }
