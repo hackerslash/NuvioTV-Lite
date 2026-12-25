@@ -12,6 +12,43 @@ channel.
 
 Lite numbering restarted at 2.0.0 after 1.4.10; it is independent of upstream's version.
 
+## v2.5.2-lite — 2026-12-26
+
+**Library statuses and steadier playback:** Your library now tracks Watching, Completed and more, Details opens straight on the right episode, and stalled playback recovers by itself.
+
+### New in Lite
+- Library statuses update themselves from what you watch in Lite too, without scanning unrelated history.
+
+### Fixed in Lite
+- Devices with 2 GB of RAM or less now use the low-memory Usenet profile by default, and you can switch back in settings.
+
+### Synced with upstream NuvioTV (1.2.0-beta.10)
+- [upstream] The library gains Watching, Plan to Watch, On Hold, Completed and Dropped statuses that sync across devices, with a filter and one-press add. @tapframe @skoruppa
+- [upstream] Details opens directly on the right episode with less flicker and far fewer redraws while scrolling. @skoruppa
+- [upstream] Playback that stalls with a full buffer rebuilds itself and keeps your chosen subtitle. @skoruppa
+- [upstream] Redirected streams seek faster, and streams that require HTTP/2 now play. @halibiram
+- [upstream] Subtitle, timeline, sidebar and library screens redraw less, and settings storage opens later at startup. @Niklaus1911
+- [upstream] AutoSync rejects false matches between different cuts, remembers its result when a stream link changes, and works with external ASS subtitles in libass. @kernexshadow @DavidVamaiotu @skoruppa
+- [upstream] Only the selected PGS subtitle track is decoded, which lightens large remuxes. @marezezelj
+- [upstream] Frame rate matching handles interlaced video and passes the declared MKV frame rate to the decoder. @ysosrs123 @kernexshadow
+- [upstream] Fixes for Dolby Vision 8.03 MKV seeking and VC-1 on the Xiaomi TV Box S (2nd Gen). @halibiram @PauloGabrielFigueiredo
+- [upstream] The next episode prefers the add-on you are watching, and its card also shows after short credits. @uHleaf @Niklaus1911
+- [upstream] Continue Watching respects exact airtimes, and Home hides catalogs that need input you cannot give there. @Niklaus1911
+- [upstream] Modern Home rows fade under the hero, and focus returns to the last item you used. @skoruppa
+- [upstream] Trakt downloads only changed lists and respects rate limits, and marking a whole show sends only missing episodes. @skoruppa @Niklaus1911
+- [upstream] MDBList uses its newer scrobbling with an adjustable watched threshold. @skoruppa
+- [upstream] Plugin streams show their provider logo, and providers removed from a repository are cleaned up. @WhiteGiso @crafty991 @halibiram
+- [upstream] Trailer cards show add-on descriptions and translated trailer types. @skoruppa
+- [upstream] Right-to-left layouts, Arabic punctuation and Latin Serbian subtitles display correctly. @haveAnIssue @halibiram @M1ck0
+- [upstream] The optional launch intro runs on its own thread, and the Nuvio Engine is updated to 0.1.9. @skoruppa @tapframe
+- [upstream] Translation updates for Arabic, Brazilian Portuguese, Dutch, French, German, Greek, Hungarian, Italian, Japanese, Latin American Spanish, Slovak, Slovenian, Spanish and Vietnamese.
+
+### Kept lean for Lite
+- AutoSync no longer prepares its references during playback start on low-RAM devices, and does it off the main thread elsewhere.
+- Continue Watching, episode and calendar cards reuse their text styles instead of rebuilding them on every focus move.
+- Modern Home rows outside the new fade zone are not redrawn while scrolling.
+- In-app trailers and Android TV launcher channels stay off, and the launch intro stays optional.
+
 ## v2.5.1-lite — 2026-12-15
 
 **Faster Home and smarter subtitle sync:** Home opens sooner and scrolls more smoothly, and AutoSync applies corrections while it is still searching.
