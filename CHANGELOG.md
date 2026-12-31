@@ -12,6 +12,37 @@ channel.
 
 Lite numbering restarted at 2.0.0 after 1.4.10; it is independent of upstream's version.
 
+## v2.5.3-lite — 2026-12-31
+
+**Happy New Year 2027!** This release brings artwork-colored backgrounds, a new glass sidebar, and smoother Details and Home screens.
+
+### New in Lite
+- The animated launch intro is now on by default, and you can turn it off under Settings → Advanced → Startup & exit.
+
+### Synced with upstream NuvioTV (1.2.0)
+- [upstream] Modern Home and Details gain optional Cinematic and Dominant Color background modes taken from the artwork. @tapframe @skoruppa
+- [upstream] The modern sidebar can use dark or light glass. @skoruppa
+- [upstream] Details does less work when you open long-running series, change seasons or scroll. @skoruppa
+- [upstream] The Home hero keeps its picture until the next one has loaded, and Classic and Grid heroes now blend between pictures. @skoruppa
+- [upstream] The Classic focus gradient appears sooner and matches Continue Watching cards. @skoruppa
+- [upstream] Age rating and language stay on Home when ratings arrive, and stored MDBList ratings show with the first Details frame. @skoruppa
+- [upstream] DTS-HD MA and DTS:X passthrough works again in MKV files. @halibiram @skoruppa
+- [upstream] Video files served at a playlist address now play. @joaotolovi @skoruppa
+- [upstream] Your chosen audio track survives a player rebuild, and skip times are looked up again after a failed request. @skoruppa
+- [upstream] Back from a playback error opens the streams of the current episode and keeps the content language. @deejay189393 @skoruppa
+- [upstream] AutoSync aligns sparse subtitles to exact cue starts. @skoruppa
+- [upstream] Controls and subtitles keep their size when the display resolution changes. @halibiram
+- [upstream] Selecting a recent search no longer crashes, and layout descriptions stay visible during setup. @halibiram
+- [upstream] Nuvio Sync stays selected and loads its progress, and changing source keeps local progress and reloads the library. @kernexshadow @skoruppa
+- [upstream] Trakt profile loading no longer races with profile switches. @tapframe
+- [upstream] Collections stop endlessly requesting a page that failed, and add-ons with malformed behavior hints can be installed. @skoruppa
+
+### Kept lean for Lite
+- Background modes stay off by default and use smaller textures and a smaller color cache on devices with 2 GB of RAM or less.
+- On those devices, Details prepares fewer off-screen sections and the Classic focus gradient waits until scrolling stops.
+- Episode cards combine the new lighter text drawing with Lite's reused text styles.
+- In-app trailers and Android TV launcher channels stay off.
+
 ## v2.5.2-lite — 2026-12-26
 
 **Library statuses and steadier playback:** Your library now tracks Watching, Completed and more, Details opens straight on the right episode, and stalled playback recovers by itself.
