@@ -75,7 +75,7 @@ private const val OPENING_HOLD_MS = 350L
 private const val WORDMARK_REVEAL = 0.42f
 
 /**
- * The intro holds Home back until it ends, so Lite plays it only when the user opts in. Kept in
+ * The intro holds Home back until it ends, so Lite lets the user turn it off. Kept in
  * SharedPreferences because the activity has to know before its first frame.
  */
 internal object LaunchAnimationPreference {
@@ -85,7 +85,7 @@ internal object LaunchAnimationPreference {
         context.getSharedPreferences("startup_splash", Context.MODE_PRIVATE)
 
     fun isEnabled(context: Context): Boolean =
-        !AppFeaturePolicy.liteMode || prefs(context).getBoolean(KEY, false)
+        !AppFeaturePolicy.liteMode || prefs(context).getBoolean(KEY, true)
 
     fun setEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY, enabled).apply()
